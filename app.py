@@ -3,6 +3,7 @@ from supabase import create_client, Client
 import PyPDF2
 import os
 from dotenv import load_dotenv
+from ai_engine import analyze_resume, generate_questions
 
 # Load environment variables
 load_dotenv()
@@ -50,21 +51,39 @@ with col1:
         )
 
         if st.button("Process Candidate"):
-            with st.spinner("Uploading to Supabase..."):
-                data, count = (
-                    supabase.table("candidates")
-                    .insert(
-                        {
-                            "name": candidate_name,
-                            "resume_text": resume_text,
-                            "status": "pending",
-                        }
-                    )
-                    .execute()
-                )
+            with st.spinner("Analyzing Resume with AI Agent..."):
+                # 1. AI Extraction
+                profile_data = analyze_resume(resume_text)
+                st.toast("Skills Extracted!")
 
-                st.success(f"Candidate {candidate_name} added to Database!")
-                st.json(data)
+                # 2. Generate Questions immediately (for the interviewer agent to use later)
+                interview_questions = generate_questions(
+                    profile_data["skills"], profile_data["years_experience"]
+                )
+                # 3. Save everything to Supabase
+                try:
+                    data, count = (
+                        supabase.table("candidates")
+                        .insert(
+                            {
+                                "name": candidate_name,
+                                "resume_text": resume_text,
+                                "skills": profile_data,  # Storing the full JSON profile
+                                "status": "ready",
+                            }
+                        )
+                        .execute()
+                    )
+
+                    st.success(f"Candidate {candidate_name} processed!")
+                    st.markdown("### 🧠 AI Analysis")
+                    st.json(profile_data)
+
+                    st.markdown("### 📝 Suggested Questions")
+                    for q in interview_questions:
+                        st.write(f"- {q}")
+                except Exception as e:
+                    st.error(f"Database Error: {e}")
 
 with col2:
     st.markdown("### 2. Interview Status")
