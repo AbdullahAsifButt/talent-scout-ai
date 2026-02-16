@@ -38,7 +38,7 @@ def analyze_resume(text):
 
     prompt = f"""
     You are an expert technical recruiter. Analyze the following resume text.
-    
+
     Extract these 3 fields:
     1. "skills": A list of technical skills (languages, frameworks, tools).
     2. "years_experience": An integer estimate of total experience (return 0 if unknown).
@@ -46,7 +46,7 @@ def analyze_resume(text):
 
     Resume Text:
     {text}
-    
+
     Return ONLY valid JSON.
     """
 
@@ -72,7 +72,7 @@ def generate_questions(skills, experience_level):
     prompt = f"""
     Generate 3 technical interview questions for a candidate with skills: {skills}.
     Experience level: {experience_level} years.
-    
+
     Return ONLY a JSON list of strings. Example: ["Q1", "Q2"]
     """
 

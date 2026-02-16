@@ -1,1 +1,7 @@
+# Secrets (Never upload these!)
 .env
+
+# Heavy/Junk Files
+__pycache__/
+venv/
+talent_scout_grader/
