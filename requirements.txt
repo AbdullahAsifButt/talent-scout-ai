@@ -1,0 +1,7 @@
+streamlit
+supabase
+PyPDF2
+python-dotenv
+google-generativeai
+crewai
+langchain-google-genai
