@@ -1,7 +1,10 @@
 streamlit
 supabase
-PyPDF2
-python-dotenv
 google-generativeai
-crewai
-langchain-google-genai
+python-dotenv
+sentence-transformers
+plotly
+pandas
+PyPDF2
+torch
+numpy
